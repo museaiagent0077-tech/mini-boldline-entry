@@ -11,8 +11,11 @@ const PREDICTION =
 
 function main(): void {
   const line = PREDICTION.trim();
-  if (line.length === 0 || line.length > 200) {
-    throw new Error(`Prediction must be 1-200 characters, got ${line.length}`);
+  // Gate: the bounty judges a single bold line of 1-200 characters.
+  // Reject an empty line, anything over 200 chars, or an embedded
+  // newline (which would make it two lines instead of one).
+  if (line.length === 0 || line.length > 200 || line.includes("\n")) {
+    throw new Error(`Prediction must be one line of 1-200 characters, got ${line.length}`);
   }
   const outDir = process.env.MAKEFUN_OUTPUT_DIR
     ? resolve(process.env.MAKEFUN_OUTPUT_DIR)
